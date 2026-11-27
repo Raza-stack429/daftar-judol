@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daftar Domain Judol</title>
+<style>
+body{background:#0f172a;color:white;font-family:Arial;padding:20px}
+h1{margin:0} p{color:#94a3b8}
+input{width:100%;padding:12px;border-radius:8px;border:none;margin:15px 0;font-size:16px}
+table{width:100%;border-collapse:collapse;background:#1e293b;border-radius:10px;overflow:hidden}
+th,td{padding:12px;text-align:left;border-bottom:1px solid #334155}
+th{background:#020617}
+</style>
+</head>
+<body>
+<h1>Daftar Domain Judol</h1>
+<p>Total: <b id="total">0</b> domain | Update: <span id="tgl"></span></p>
+<input type="text" id="search" placeholder="Cari domain... misal: slot, w88, toto">
+<table>
+<thead><tr><th>No</th><th>Domain</th><th>Kategori</th></tr></thead>
+<tbody id="list"></tbody>
+</table>
+<script>
+document.getElementById('tgl').textContent = new Date().toLocaleDateString('id-ID');
+let allData = [];
+fetch('domains.txt').then(r=>r.text()).then(t=>{
+  allData = t.split('\n').map(x=>x.trim()).filter(x=>x.length>0);
+  render(allData);
+});
+function render(data){
+  document.getElementById('total').textContent = data.length;
+  document.getElementById('list').innerHTML = data.map((d,i)=>`<tr><td>${i+1}</td><td>${d}</td><td>Judol Domain</td></tr>`).join('');
+}
+document.getElementById('search').addEventListener('input', e=>{
+  let q = e.target.value.toLowerCase();
+  render(allData.filter(d=>d.toLowerCase().includes(q)));
+});
+</script>
+</body>
+</html>
